@@ -49,38 +49,75 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="ms">
 <head>
     <meta charset="UTF-8">
-    <title>Maklum Balas</title>
+    <title>Maklum Balas Kursus</title>
 </head>
 <body>
-    <h1>Maklum Balas Kursus</h1>
+    <table align="center" width="520" cellpadding="14" cellspacing="0" border="1">
+        <tr>
+            <td align="center">
+                <h1>Maklum Balas Kursus</h1>
+                <p><em>DFP40443 Full Stack Web Development &mdash; Lab 4</em></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <?php if ($success): ?>
+                    <fieldset>
+                        <legend><strong>Berjaya Dihantar</strong></legend>
+                        <p>Terima kasih, <strong><?= escape($name) ?></strong>.</p>
+                        <p><strong>E-mel:</strong> <?= escape($email) ?></p>
+                        <p><strong>Penilaian anda:</strong> <?= $rating ?> / 5</p>
+                    </fieldset>
+                    <br>
+                    <p align="center"><a href="feedback.php"><button type="button">Hantar Maklum Balas Lain</button></a></p>
+                <?php else: ?>
+                    <?php if (!empty($errors)): ?>
+                        <fieldset>
+                            <legend><strong>Ralat Pengesahan</strong></legend>
+                            <ul>
+                                <?php foreach ($errors as $error): ?>
+                                    <li><strong><?= escape($error) ?></strong></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </fieldset>
+                        <br>
+                    <?php endif; ?>
 
-    <?php if ($success): ?>
-        <p>Terima kasih, <?= escape($name) ?> (<?= escape($email) ?>). Penilaian anda: <?= $rating ?>.</p>
-    <?php else: ?>
-        <?php foreach ($errors as $error): ?>
-            <p style="color: red;"><?= escape($error) ?></p>
-        <?php endforeach; ?>
+                    <form method="post" novalidate>
+                        <input type="hidden" name="token" value="<?= escape(csrfToken()) ?>">
 
-        <form method="post" novalidate>
-            <input type="hidden" name="token" value="<?= escape(csrfToken()) ?>">
-            <p>
-                <label for="name">Nama:</label>
-                <input id="name" name="name" value="<?= escape($name) ?>">
-            </p>
-            <p>
-                <label for="email">E-mel:</label>
-                <input id="email" name="email" value="<?= escape($emailRaw) ?>">
-            </p>
-            <p>
-                <label for="rating">Penilaian (1-5):</label>
-                <input id="rating" name="rating" value="<?= escape($ratingRaw) ?>">
-            </p>
-            <p>
-                <label for="captcha">Berapakah <?= escape(newCaptcha()) ?>?</label>
-                <input id="captcha" name="captcha">
-            </p>
-            <button type="submit">Hantar</button>
-        </form>
-    <?php endif; ?>
+                        <fieldset>
+                            <legend><strong>Borang Maklum Balas</strong></legend>
+                            <table width="100%" cellpadding="8" cellspacing="0" border="0">
+                                <tr>
+                                    <td width="35%"><label for="name"><strong>Nama:</strong></label></td>
+                                    <td><input id="name" name="name" size="32" value="<?= escape($name) ?>"></td>
+                                </tr>
+                                <tr>
+                                    <td><label for="email"><strong>E-mel:</strong></label></td>
+                                    <td><input id="email" name="email" size="32" value="<?= escape($emailRaw) ?>"></td>
+                                </tr>
+                                <tr>
+                                    <td><label for="rating"><strong>Penilaian (1&ndash;5):</strong></label></td>
+                                    <td><input id="rating" name="rating" size="10" value="<?= escape($ratingRaw) ?>"></td>
+                                </tr>
+                                <tr>
+                                    <td><label for="captcha"><strong>Berapakah <?= escape(newCaptcha()) ?>?</strong></label></td>
+                                    <td><input id="captcha" name="captcha" size="10"></td>
+                                </tr>
+                            </table>
+                        </fieldset>
+
+                        <br>
+                        <p align="center">
+                            <button type="submit"><strong>Hantar</strong></button>
+                            &nbsp;&nbsp;
+                            <button type="reset">Padam</button>
+                        </p>
+                    </form>
+                <?php endif; ?>
+            </td>
+        </tr>
+    </table>
 </body>
 </html>
