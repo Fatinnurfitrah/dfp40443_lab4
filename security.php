@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 function escape(string $text): string
 {
@@ -8,13 +10,18 @@ function escape(string $text): string
 
 function csrfToken(): string
 {
-    $_SESSION['csrfToken'] ??= bin2hex(random_bytes(32));
+    if (empty($_SESSION['csrfToken'])) {
+        $_SESSION['csrfToken'] = bin2hex(random_bytes(32));
+    }
     return $_SESSION['csrfToken'];
 }
 
 function isValidToken(string $token): bool
 {
-    return hash_equals(csrfToken(), $token);
+    if ($token === '' || empty($_SESSION['csrfToken'])) {
+        return false;
+    }
+    return hash_equals($_SESSION['csrfToken'], $token);
 }
 
 function newCaptcha(): string
